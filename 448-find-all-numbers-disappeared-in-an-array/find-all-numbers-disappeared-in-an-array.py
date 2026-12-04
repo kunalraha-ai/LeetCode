@@ -1,15 +1,10 @@
 class Solution:
     def findDisappearedNumbers(self, nums: list[int]) -> list[int]:
-        n = len(nums)
+        num_set = set(nums)
 
-        for num in nums:
-            index = abs(num) - 1
-            if nums[index] > 0:
-                nums[index] = - nums[index]
+        missing_nums = []
 
-        missing = []
-        for i in range(n):
-            if nums[i] > 0:
-                missing.append (i+1)
-
-        return missing
+        for i in range(1, len(nums)+1):
+            if i not in num_set:
+                missing_nums.append(i)
+        return missing_nums
